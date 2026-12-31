@@ -1,0 +1,13 @@
+name: Saturday report
+on:
+  schedule:
+    - cron: "0 19 * * 6"   # Saturday 21:00 in Lusaka
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: >
+          curl --fail --retry 3 --retry-delay 30 --max-time 180 -X POST
+          -H "X-Cron-Secret: ${{ secrets.CRON_SECRET }}"
+          "${{ secrets.APP_URL }}/api/weekly/run/"
