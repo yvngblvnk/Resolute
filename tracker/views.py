@@ -23,8 +23,12 @@ class LogViewSet(viewsets.ModelViewSet):
 
 
 class RoutineViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = RoutineBlock.objects.all()
     serializer_class = RoutineSerializer
+
+    def get_queryset(self):
+        day = self.request.query_params.get("day")
+        qs = RoutineBlock.objects.all()
+        return qs.filter(day_type=day) if day else qs
 
 
 @api_view(["GET"])

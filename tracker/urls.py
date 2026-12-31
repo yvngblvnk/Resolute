@@ -6,7 +6,7 @@ from . import views
 router = DefaultRouter()
 router.register("entries", views.EntryViewSet, basename="entry")
 router.register("logs", views.LogViewSet)
-router.register("routine", views.RoutineViewSet)
+router.register("routine", views.RoutineViewSet, basename="routine")
 
 urlpatterns = [
     path("login/", obtain_auth_token),

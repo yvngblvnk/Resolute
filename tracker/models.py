@@ -59,12 +59,16 @@ class Log(models.Model):
 
 class RoutineBlock(models.Model):
     """The fixed daily workflow."""
-    start_time = models.TimeField()
+    day_type = models.CharField(max_length=10, default="weekday", choices=[
+        ("weekday", "Weekday"), ("saturday", "Saturday"), ("sunday", "Sunday")])
+    order = models.PositiveSmallIntegerField(default=0)
+    start_time = models.TimeField(null=True, blank=True)
+    end_time = models.TimeField(null=True, blank=True)
     activity = models.CharField(max_length=200)
     details = models.TextField(blank=True)
 
     class Meta:
-        ordering = ["start_time"]
+        ordering = ["day_type", "order"]
 
 
 class WeeklyReport(models.Model):
